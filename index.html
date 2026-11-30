@@ -260,8 +260,10 @@
         .vision-visual:hover img { transform: scale(1.05); }
 
         /* --- ACTUALITÉ : ÉVÉNEMENT À LA UNE ------------------------------------
-           Bureau : affiche à gauche | à droite, texte puis QR code + lien.
-           Mobile : tout empilé verticalement (affiche, texte, lien). */
+           Grand écran : affiche à gauche | à droite, texte puis QR code + lien.
+           Un script (juste après la section) ajuste la largeur de l'affiche
+           pour qu'elle ait exactement la hauteur de la colonne de droite.
+           Tablette / mobile (≤ 1100px) : tout empilé verticalement. */
         .event-feature {
             display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
             gap: 2rem; max-width: 1080px; margin: 0 auto; align-items: stretch;
@@ -271,13 +273,16 @@
             border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,0.45);
             align-self: start;
         }
+        /* Une fois ajustée par le script, l'affiche remplit toute la hauteur. */
+        .event-feature.is-fitted .event-poster { align-self: stretch; }
+        .event-feature.is-fitted .event-poster img { height: 100%; object-fit: cover; }
         .event-poster img {
             display: block; width: 100%; height: auto;
             transition: transform 0.8s var(--ease);
         }
         .event-poster:hover img { transform: scale(1.03); }
 
-        .event-side { display: flex; flex-direction: column; gap: 2rem; }
+        .event-side { display: flex; flex-direction: column; gap: 1.5rem; align-self: start; }
         .event-panel {
             position: relative; overflow: hidden;
             background: rgba(255,255,255,0.025); border: 1px solid var(--line); border-radius: 6px;
@@ -286,19 +291,19 @@
             content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--spectrum);
         }
 
-        .event-text { padding: 2.6rem 2.4rem; flex: 1; }
+        .event-text { padding: 2.2rem 2.2rem 1.8rem; flex: 1; }
         .event-meta {
             display: block; margin-bottom: 1rem; font-family: var(--sans); font-size: 0.7rem;
             letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
         }
         .event-text h3 {
-            font-family: var(--serif-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 500;
-            color: var(--cream); line-height: 1.15; margin-bottom: 1.1rem;
+            font-family: var(--serif-display); font-size: clamp(1.9rem, 2.8vw, 2.4rem); font-weight: 500;
+            color: var(--cream); line-height: 1.15; margin-bottom: 0.9rem;
         }
         .event-text p { font-family: var(--sans); font-size: 0.95rem; line-height: 1.7; color: var(--text-dim); }
-        .event-details { list-style: none; margin-top: 1.8rem; padding: 0; border-top: 1px solid var(--line); }
+        .event-details { list-style: none; margin-top: 1.4rem; padding: 0; border-top: 1px solid var(--line); }
         .event-details li {
-            display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0;
+            display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0;
             border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 0.9rem; color: var(--text);
         }
         .event-details li span:first-child {
@@ -307,9 +312,9 @@
         .event-details li span:last-child { text-align: right; }
 
         .event-ticket { display: flex; flex-direction: column; }
-        .event-qr-zone { display: flex; align-items: center; gap: 1.6rem; padding: 2rem 2.4rem; }
+        .event-qr-zone { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 2.2rem; }
         .event-qr { flex-shrink: 0; background: #fff; padding: 8px; border-radius: 4px; line-height: 0; }
-        .event-qr img { width: 120px; height: 120px; display: block; }
+        .event-qr img { width: 108px; height: 108px; display: block; }
         .event-qr-zone p { font-family: var(--sans); font-size: 0.88rem; line-height: 1.6; color: var(--text-dim); }
         .event-qr-zone strong { display: block; margin-bottom: 0.3rem; font-family: var(--serif-display); font-size: 1.35rem; font-weight: 500; color: var(--cream); }
         .event-link {
@@ -320,10 +325,12 @@
         }
         .event-link:hover, .event-link:focus-visible { background: var(--cream); letter-spacing: 2.6px; }
 
-        @media (max-width: 760px) {
-            .event-feature { grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (max-width: 1100px) {
+            .event-feature { grid-template-columns: 1fr; gap: 1.5rem; max-width: 640px; }
             .event-poster { max-width: 440px; width: 100%; justify-self: center; }
-            .event-side { gap: 1.5rem; }
+            .event-side { align-self: stretch; }
+        }
+        @media (max-width: 760px) {
             .event-text { padding: 2rem 1.5rem; }
             .event-details li { flex-direction: column; gap: 0.3rem; }
             .event-details li span:last-child { text-align: left; }
@@ -551,6 +558,38 @@
                     </div>
                 </div>
             </article>
+            <script>
+            // Affiche à la même hauteur que la colonne de droite (grand écran).
+            // La colonne de droite a une hauteur quasi fixe : on en déduit la
+            // largeur de l'affiche (ratio 874×1240) et on itère jusqu'à stabilité.
+            (function () {
+                var f = document.querySelector('.event-feature');
+                if (!f) return;
+                var side = f.querySelector('.event-side');
+                var RATIO = 874 / 1240, MIN_SIDE = 380;
+                var mq = window.matchMedia('(max-width: 1100px)');
+                function fit() {
+                    f.classList.remove('is-fitted');
+                    f.style.gridTemplateColumns = '';
+                    if (mq.matches) return;
+                    var gap = parseFloat(getComputedStyle(f).columnGap) || 0;
+                    var max = f.clientWidth - gap - MIN_SIDE;
+                    var w = f.clientWidth * 0.45;
+                    for (var i = 0; i < 10; i++) {
+                        f.style.gridTemplateColumns = w + 'px minmax(0, 1fr)';
+                        var next = side.offsetHeight * RATIO;
+                        if (next > max) { f.style.gridTemplateColumns = ''; return; }
+                        if (Math.abs(next - w) < 0.5) break;
+                        w = next;
+                    }
+                    f.classList.add('is-fitted');
+                }
+                fit();
+                window.addEventListener('resize', fit);
+                window.addEventListener('load', fit);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+            })();
+            </script>
         </section>
 
         <section id="agenda" class="fade-in">
