@@ -408,6 +408,9 @@
             transition: transform 0.5s var(--ease);
         }
         .news-card:hover .news-image img { transform: scale(1.04); }
+        /* Affiche (format portrait) : affichée en entier, sans recadrage. */
+        .news-image--poster { height: auto; padding: 0; overflow: hidden; }
+        .news-image--poster img { height: auto; object-fit: contain; }
 
         .btn-ticket {
             font-family: var(--sans); font-size: 0.7rem; font-weight: 600;
@@ -483,20 +486,23 @@
             <div class="news-grid">
                 
                 <div class="news-card">
-                    <div class="news-image" style="padding: 0;">
-                        <img src="Affiche A4 simulation procès s1.png" alt="Affiche Simulation de Procès — 8 janvier 2027 au Chapeau Rouge">
+                    <div class="news-image news-image--poster">
+                        <img src="affiche-simulation-proces.jpg" width="874" height="1240" loading="lazy"
+                             alt="Affiche Simulation de Procès, 1ère édition 2027 — vendredi 8 janvier 2027, 18h00-20h00, Chapeau Rouge, Quimper. Entrée 10 €, 7,50 € pour les moins de 26 ans.">
                     </div>
                     <div class="news-content">
                         <span class="news-meta">8 Janvier 2027 · Chapeau Rouge</span>
-                        <h3>Simulation de Procès interactif </h3>
-                        <p>Vivez une expérience immersive au Chapeau Rouge de 18h00 à 20h00 ! </p>
+                        <h3>Simulation de Procès interactif</h3>
+                        <p>Vivez une expérience immersive au Chapeau Rouge de 18h00 à 20h00 ! Entrée 10&nbsp;€, 7,50&nbsp;€ pour les moins de 26 ans.</p>
                     </div>
-                         <div class="news-card">
-                    <div class="news-image" style="padding: 0;">
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">Concours d'éloquence de Cornouaille</div>
                     <div class="news-content">
-                        <span class="news-meta"></span>
+                        <span class="news-meta">5 Février 2027 · Chapeau Rouge</span>
                         <h3>Concours d'éloquence de Cornouaille</h3>
-                        <p>L'équipe PRISME finalise la programmation du concours</p>
+                        <p>L'équipe PRISME finalise la programmation du concours.</p>
                     </div>
                 </div>
 
@@ -506,7 +512,9 @@
                         <span class="news-meta">Juin 2026</span>
                         <h3>Planification de la Saison</h3>
                         <p>L'association finalise la programmation des mois à venir avec l'ambition de proposer des événements accessibles à tous les Quimpérois.</p>
-                    
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -523,17 +531,13 @@
                     <!-- Remplace LIEN_BILLETTERIE par l'URL réelle (ex. HelloAsso) -->
                     <a href="LIEN_BILLETTERIE" target="_blank" rel="noopener noreferrer" class="btn-ticket">Billetterie &rarr;</a>
                 </div>
-            </div>
-                </div>
                 <div class="agenda-item">
                     <div class="agenda-date">5 février 2027</div>
                     <div class="agenda-info"><h4>Concours d'éloquence de Cornouaille</h4><p>Centre des congrès du chapeau rouge.</p></div>
-                    <div class="agenda-action"><a href="mailto:contact@prismequimper.fr?subject=Contact Presse" class="btn-small"></a></div>
                 </div>
                 <div class="agenda-item">
                     <div class="agenda-date">A déterminer</div>
                     <div class="agenda-info"><h4>Visite de la préfecture</h4><p></p></div>
-                    <div class="agenda-action"><a href="mailto:contact@prismequimper.fr?subject=Proposition de Mécénat" class="btn-small"></a></div>
                 </div>
             </div>
         </section>
