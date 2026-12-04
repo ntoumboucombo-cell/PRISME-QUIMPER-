@@ -520,6 +520,38 @@
         .partner-card:hover img {
             transform: scale(1.05);
         }
+        /* --- VIDÉO HORIZONTALE VISION (FRANCE BLEU) ---------------------- */
+        .vision-media {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            width: 100%;
+        }
+        .vision-video-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(229, 195, 122, 0.28);
+            background: #0d1522;
+            box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+        }
+        .vision-video-wrap video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .vision-media-caption {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            text-align: center;
+            opacity: 0.88;
+        }
     </style>
 </head>
 <body>
@@ -569,7 +601,15 @@
                     <p>Nous croyons profondément que l'accès à la culture et au débat d'idées doit être ouvert à toutes et à tous. C'est pourquoi nous multiplions les formats : concours d'éloquence, conférences et bien d'autres pour animer la ville.</p>
                     <p>Notre but ? Démocratiser les initiatives culturelles, éveiller les curiosités et réunir les citoyens.</p>
                 </div>
-                <div class="vision-visual"><img src="logo.PNG" alt="Emblème PRISME QUIMPER"></div>
+                <div class="vision-media">
+                    <div class="vision-video-wrap">
+                        <video controls playsinline preload="metadata">
+                            <source src="https://github.com/ntoumboucombo-cell/PRISME-QUIMPER-/releases/download/v1.0/interview-france-bleu.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture vidéo.
+                        </video>
+                    </div>
+                    <span class="vision-media-caption">Interview · PRISME Quimper sur ici Breizh Izel</span>
+                </div>
             </div>
         </section>
 
